@@ -55,7 +55,7 @@ const countries = ["All", "Morocco", "Kenya", "Senegal", "Nigeria", "Egypt"];
 const sectors = ["All", "Technology", "Business Services", "Distribution", "Healthcare", "Hospitality"];
 const dealTypes = ["All", "Sale", "Fundraising"];
 
-const styles = {
+const styles: Record<string, React.CSSProperties> = {
   page: {
     minHeight: "100vh",
     background: "#f8fafc",
@@ -392,17 +392,17 @@ export default function NexusAfricaMVP() {
           />
           <select style={styles.input} value={country} onChange={(e) => setCountry(e.target.value)}>
             {countries.map((item) => (
-              <option key={item} value={item}>{item}</option>
+              <option key={item} value={item}>{item === "All" ? "All countries" : item}</option>
             ))}
           </select>
           <select style={styles.input} value={sector} onChange={(e) => setSector(e.target.value)}>
             {sectors.map((item) => (
-              <option key={item} value={item}>{item}</option>
+              <option key={item} value={item}>{item === "All" ? "All sectors" : item}</option>
             ))}
           </select>
           <select style={styles.input} value={dealType} onChange={(e) => setDealType(e.target.value)}>
             {dealTypes.map((item) => (
-              <option key={item} value={item}>{item}</option>
+              <option key={item} value={item}>{item === "All" ? "All deal types" : item}</option>
             ))}
           </select>
         </div>
@@ -517,7 +517,7 @@ export default function NexusAfricaMVP() {
     <div style={styles.page}>
       <div style={styles.container}>
         <div style={styles.hero}>
-          <div style={styles.badge}>Private markets in Africa</div>
+          <div style={styles.badge}>Private markets in Africa · Demo with illustrative deals</div>
           <h1 style={styles.h1}>Nexus Africa</h1>
           <div style={styles.subtitle}>
             A private deal marketplace connecting investors with companies seeking a sale or fundraising across Morocco and Africa.
@@ -530,9 +530,9 @@ export default function NexusAfricaMVP() {
 
         <div style={styles.statsGrid}>
           <StatCard title="Live deals" value={String(deals.length)} subtitle="Curated opportunities" />
-          <StatCard title="Verified profiles" value="82%" subtitle="Manual screening by admin" />
-          <StatCard title="Focus markets" value="12" subtitle="Across Africa" />
-          <StatCard title="Match requests" value="128" subtitle="Tracked in pipeline" />
+          <StatCard title="Verified deals" value={String(deals.filter((d) => d.status === "Verified").length)} subtitle="Manual screening by admin" />
+          <StatCard title="Focus markets" value={String(countries.length - 1)} subtitle="Across Africa" />
+          <StatCard title="Sectors covered" value={String(sectors.length - 1)} subtitle="From tech to distribution" />
         </div>
 
         <div style={styles.tabs}>
